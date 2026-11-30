@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10264f">
+<title>Are You ECHS Ready? — Helping Hands for ECHS</title>
+<style>
+:root{--navy:#10264f;--gold:#c99b2e;--ink:#182238;--muted:#657087;--line:#d8deea;--paper:#fff;--bg:#f3f5f9;--green:#eaf5ec;--red:#fff0ef}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+body{min-height:100svh}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:12px 18px}
+.header-inner,main{width:min(900px,100%);margin:auto}
+header h1{font-size:clamp(19px,3vw,25px);line-height:1.15;margin:0}
+header p{font-size:13px;margin:3px 0 0;color:#e5eaf4}
+main{padding:14px 14px 22px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.5vw,22px);box-shadow:0 2px 12px #15264a0b}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+h2{color:var(--navy);margin:4px 0 8px;font-size:clamp(19px,3vw,24px)}
+.notice{margin:8px 0 12px;color:#9a2222;font-weight:700;font-size:13px}
+.quiz-card{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:9px;padding:14px;margin-top:10px}
+.quiz-card h3{font-size:17px;color:var(--navy);margin:0 0 3px}
+.quiz-card p{font-size:13px;color:var(--muted);margin:0}
+button{font:700 14px Arial,sans-serif;border:0;border-radius:7px;padding:11px 17px;min-height:42px;cursor:pointer}
+button:focus-visible,.option:focus-within{outline:3px solid #e5bd58;outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--navy);color:#fff}.secondary{background:#e9edf4;color:var(--navy)}.danger{background:#fff0f0;color:#922}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress{height:6px;background:#e7ebf2;border-radius:99px;overflow:hidden;margin:9px 0 12px}
+.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+.question-number{font-size:12px;color:var(--muted);font-weight:700}
+.question{font-size:clamp(18px,2.5vw,22px);line-height:1.25;font-weight:700;color:var(--navy);margin:7px 0 12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:48px;background:#fff;cursor:pointer;font-size:15px;line-height:1.3}
+.option:hover{border-color:#8b9ab4}.option.selected{background:#f0f3f9;border-color:var(--navy)}
+.option input{flex:0 0 auto;margin:2px 0 0;accent-color:var(--navy);width:17px;height:17px}
+.option.locked{cursor:default}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.feedback{border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-top:10px;font-size:14px;line-height:1.35}
+.feedback.correct{background:var(--green);border-color:#c6dfcb}.feedback.incorrect{background:var(--red);border-color:#edc9c6}
+.feedback h3{font-size:15px;margin:0 0 4px}.feedback p{margin:3px 0}
+.scoreline{font-weight:700;color:var(--navy)}
+.final{text-align:center;padding:25px 18px}.symbol{font-size:46px}.final h2{margin:5px 0}.result{font-size:19px;font-weight:700}
+.small{font-size:12px;color:var(--muted);margin:12px 0 0}
+[hidden]{display:none!important}
+@media(max-width:620px){
+ main{padding:9px 9px 14px}.panel{padding:13px;border-radius:9px}
+ .quiz-card{align-items:stretch;flex-direction:column;padding:12px}.quiz-card button{width:100%}
+ .options{grid-template-columns:1fr;gap:7px}.option{padding:9px 10px;min-height:43px}
+ .question{margin:6px 0 10px}.actions{margin-top:10px}
+ .actions button{flex:1 1 auto}
+}
+@media(max-height:720px) and (min-width:621px){
+ header{padding:8px 16px}main{padding-top:8px}.panel{padding:14px}
+ .question{margin:5px 0 8px}.option{padding:8px 10px;min-height:40px}.options{gap:6px}
+ .progress{margin:6px 0 8px}.actions{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><h1>ARE YOU ECHS READY? — TAKE THE QUIZ</h1><p>Helping Hands for ECHS</p></div></header>
+<main>
+<section id="catalogue" class="panel">
+ <div class="kicker">Available quizzes</div><h2>Choose a quiz</h2>
+ <p class="notice">YOUR QUIZ RESULTS ARE NOT SHARED WITH ANYONE</p>
+ <div class="quiz-card"><div><h3>Quiz 1 — Treatment at Empanelled Hospital</h3><p>10 questions</p></div><button class="primary" id="start1">START QUIZ</button></div>
+ <div class="quiz-card"><div><h3>Quiz 2 — Treatment at Empanelled Hospital</h3><p>4 questions</p></div><button class="primary" id="start2">START QUIZ</button></div>
+ <p class="small">Your answers and score are used only during this open quiz session. They are not saved.</p>
+</section>
+<section id="quiz" class="panel" hidden>
+ <div class="topline"><div class="kicker" id="quizTitle">Quiz 1</div><button class="danger" id="quit">QUIT</button></div>
+ <div class="progress"><span id="progressBar"></span></div>
+ <div class="question-number" id="questionNumber"></div><div class="question" id="questionText"></div>
+ <div class="options" id="options"></div>
+ <div id="feedback" class="feedback" hidden aria-live="polite"></div>
+ <div class="actions" id="submitActions"><button class="primary" id="submit" disabled>SUBMIT ANSWER</button></div>
+ <div class="actions" id="nextActions" hidden><button class="primary" id="next">NEXT QUESTION</button></div>
+</section>
+<section id="result" class="panel final" hidden>
+ <div class="symbol" id="symbol"></div><div class="kicker">Quiz result</div><h2 id="achievement"></h2>
+ <div class="result" id="score"></div><p id="band"></p>
+ <button class="primary" id="return">BACK TO QUIZ LIST</button>
+ <p class="small">No answers, score or attempt history have been saved.</p>
+</section>
+</main>
+<script>
+'use strict';
+const bank=[
+{q:'How can you find an empanelled hospital near you?',o:['Only by visiting the polyclinic','Through the ECHS mobile app or the CO ECHS website','By asking any local hospital','Only by calling the Regional Centre'],a:1,e:'The ECHS mobile app and the CO ECHS website both show empanelled hospitals.'},
+{q:'Who gives you a referral to an empanelled hospital?',o:['Any Dr in Govt Hospital','The Medical Officer (Dr) at ECHS polyclinic','The empanelled hospital','The Regional Centre'],a:1,e:'Your polyclinic Medical Officer (Dr) gives the referral.'},
+{q:'Does a referral to an empanelled hospital have an expiry date?',o:['Yes, the validity is recorded in the referral','No, it never expires','Only for dependents Referral','Only for Emergency cases'],a:0,e:'The validity is recorded in the referral.'},
+{q:'Can you meet more than one specialist in OPD with one referral?',o:['No, one specialist only','Yes, up to 2','Yes, up to 3','Yes, any number'],a:2,e:'One referral can cover up to 3 specialists.'},
+{q:'An empanelled hospital is under “stop referral”. What does this mean for you?',o:['The hospital is closed to every Beneficiary','It will not treat ECHS patients with or without Referral','Emergency condition will not be treated','You pay for treatment & get reimbursement'],a:1,e:'A hospital under stop referral will not treat ECHS patients. Choose another empanelled hospital.'},
+{q:'Mr Nair is 72. Can he go to an empanelled hospital for OPD without a referral?',o:['Yes','No, a referral is always needed','Only dependents can go for OPD','Only in an emergency OPD is allowed'],a:0,e:'Beneficiaries above 70 can go for OPD without a referral.'},
+{q:'Who can help if you face a problem at an empanelled hospital?',o:['Only the hospital’s ECHS billing desk','The OIC of your polyclinic or the JD (HS) at your local Regional Centre','The Central Organisation ECHS Helpline','I don’t know?'],a:1,e:'Contact the OIC of your polyclinic or the JD (Hospital Services) at your Regional Centre.'},
+{q:'You paid for your treatment at an empanelled hospital because hospital asked for payment. Will ECHS reimburse it?',o:['Yes, in full','Yes, at ECHS rates','No Reimbursement is allowed','Yes, if the polyclinic agrees later'],a:2,e:'Paying and getting treated on your own is not reimbursable.'},
+{q:'A Beneficiary has sudden chest pain at 2 am. Is it a medical emergency?',o:['Yes','No, wait until morning','Only if it lasts an hour','Only if the polyclinic Dr says so'],a:0,e:'Any Likelyhood of a Loss of Life or Limb is considered as Emergency Medical Condition.'},
+{q:'In a medical emergency, can a beneficiary go to the nearest empanelled hospital without a referral?',o:['Yes','No, get a referral from nearest polyclinic','Call OIC Polyclinic & take approval','Only on weekends'],a:0,e:'In an emergency, go to the nearest empanelled hospital without a referral.'}
+];
+const $=id=>document.getElementById(id);
+let questions=[],quizNo=1,index=0,attempted=0,correct=0,selected=null,locked=false;
+function view(name){$('catalogue').hidden=name!=='catalogue';$('quiz').hidden=name!=='quiz';$('result').hidden=name!=='result';}
+function start(n){quizNo=n;questions=n===2?bank.slice(0,4):bank;index=0;attempted=0;correct=0;view('quiz');$('quizTitle').textContent='QUIZ '+n+' · TREATMENT AT EMPANELLED HOSPITAL';render();}
+function render(){
+ const q=questions[index];selected=null;locked=false;
+ $('questionNumber').textContent='QUESTION '+(index+1)+' OF '+questions.length;
+ $('progressBar').style.width=(index/questions.length*100)+'%';
+ $('questionText').textContent=q.q;$('options').replaceChildren();
+ q.o.forEach((v,i)=>{const label=document.createElement('label');label.className='option';
+ const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=i;
+ radio.addEventListener('change',()=>{if(locked)return;selected=i;$('submit').disabled=false;document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));label.classList.add('selected');});
+ const span=document.createElement('span');span.textContent=String.fromCharCode(65+i)+'. '+v;label.append(radio,span);$('options').append(label);});
+ $('feedback').hidden=true;$('submitActions').hidden=false;$('nextActions').hidden=true;$('submit').disabled=true;
+}
+function submit(){
+ if(selected===null||locked)return;locked=true;attempted++;
+ const q=questions[index],ok=selected===q.a;if(ok)correct++;
+ document.querySelectorAll('input[name="answer"]').forEach(x=>x.disabled=true);
+ document.querySelectorAll('.option').forEach(x=>x.classList.add('locked'));
+ const f=$('feedback');f.className='feedback '+(ok?'correct':'incorrect');f.replaceChildren();
+ const h=document.createElement('h3');h.textContent=ok?'Your answer is CORRECT':'Your answer is INCORRECT';
+ const p=document.createElement('p');p.textContent='Correct answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a];
+ const e=document.createElement('p');e.textContent=q.e;
+ const s=document.createElement('p');s.className='scoreline';s.textContent='Your score: '+correct+' / '+attempted;
+ f.append(h,p,e,s);f.hidden=false;$('submitActions').hidden=true;$('nextActions').hidden=false;
+ $('next').textContent=index===questions.length-1?'FINISH QUIZ':'NEXT QUESTION';
+}
+function finish(){
+ const pct=attempted?correct/attempted*100:0;
+ let title,symbol,band;
+ if(pct>70){title='EXCELLENT';symbol='🏆';band='1st category · Above 70%';}
+ else if(pct>=31){title='VERY GOOD';symbol='🏅';band='2nd category · 31% to 70%';}
+ else{title='ECHS LEARNER';symbol='🌱';band='3rd category · 30% and below';}
+ $('symbol').textContent=symbol;$('achievement').textContent=title;
+ $('score').textContent=correct+' correct answers / '+attempted+' questions attempted';$('band').textContent=band;
+ $('progressBar').style.width='100%';view('result');
+}
+function quit(){if(locked||attempted>0){finish();return;}finish();}
+$('start1').addEventListener('click',()=>start(1));$('start2').addEventListener('click',()=>start(2));
+$('submit').addEventListener('click',submit);$('next').addEventListener('click',()=>{if(index===questions.length-1)finish();else{index++;render();}});
+$('quit').addEventListener('click',quit);$('return').addEventListener('click',()=>{questions=[];attempted=0;correct=0;selected=null;view('catalogue');});
+window.addEventListener('pagehide',()=>{questions=[];attempted=0;correct=0;selected=null;});
+</script>
+</body></html>
