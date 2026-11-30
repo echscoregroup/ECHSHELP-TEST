@@ -30,9 +30,13 @@ main{width:min(900px,100%);margin:auto;padding:18px 14px 28px}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
 h2{color:var(--navy);margin:4px 0 8px;font-size:clamp(19px,3vw,24px)}
 .notice{margin:8px 0 12px;color:#9a2222;font-weight:700;font-size:13px}
-.quiz-card{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:9px;padding:14px;margin-top:10px}
-.quiz-card h3{font-size:17px;color:var(--navy);margin:0 0 3px}
-.quiz-card p{font-size:13px;color:var(--muted);margin:0}
+.quiz-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;border:2px solid #ccd4e5;border-radius:13px;padding:16px;background:#fff}
+.quiz-card h3{font-size:clamp(18px,3vw,23px);line-height:1.3;color:var(--navy);margin:0}
+.quiz-card p{font-size:15px;color:#53617d;margin:0}
+.card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.coming-badge{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:4px 10px;color:#7b5a0a;background:#fff8e6;font-size:11px;font-weight:700;letter-spacing:.04em}
+.quiz-card button{width:100%;min-height:48px;font-size:16px}
+.quiz-card button:disabled{background:#dfe4ec;color:#69758a;opacity:1}
 button{font:700 14px Arial,sans-serif;border:0;border-radius:7px;padding:11px 17px;min-height:42px;cursor:pointer}
 button:focus-visible,.option:focus-within{outline:3px solid #e5bd58;outline-offset:2px}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -76,8 +80,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <section id="catalogue">
  <div class="intro"><h2>Are you ECHS ready? TAKE THE QUIZ</h2><p>Choose a quiz and answer at your own pace.</p><div class="privacy">Your quiz result is not shared with anyone.</div></div>
  <div class="catalogue-list">
-  <div class="quiz-card"><h3>Quiz 1: Treatment at Empanelled Hospital</h3><p>10 questions</p><button class="primary" id="start1">Start this quiz</button></div>
-  <div class="quiz-card"><h3>Quiz 2: Treatment at Empanelled Hospital</h3><p>4 questions</p><button class="primary" id="start2">Start this quiz</button></div>
+  <div class="quiz-card"><div class="card-heading"><h3>Quiz 1: Treatment at Empanelled Hospital</h3></div><p>10 questions | about 3 minutes</p><button class="primary" id="start1">Start this quiz</button></div>
+  <div class="quiz-card"><div class="card-heading"><h3>Quiz 2: Treatment at Empanelled Hospital</h3></div><p>4 questions | about 2 minutes</p><button class="primary" id="start2">Start this quiz</button></div>
+  <div class="quiz-card"><div class="card-heading"><h3>Quiz 3: Title to be announced</h3><span class="coming-badge">COMING SOON</span></div><p>Question set is being prepared</p><button class="primary" type="button" disabled>Coming soon</button></div>
+  <div class="quiz-card"><div class="card-heading"><h3>Quiz 4: Title to be announced</h3><span class="coming-badge">COMING SOON</span></div><p>Question set is being prepared</p><button class="primary" type="button" disabled>Coming soon</button></div>
+  <div class="quiz-card"><div class="card-heading"><h3>Quiz 5: Reimbursement</h3><span class="coming-badge">COMING SOON</span></div><p>Question set is being prepared</p><button class="primary" type="button" disabled>Coming soon</button></div>
  </div>
  <a class="back-link" href="../">Back to Helping Hands</a>
  <p class="small" style="text-align:center">Your answers and score are used only during this open quiz session. They are not saved.</p>
